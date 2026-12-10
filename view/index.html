@@ -23,6 +23,12 @@
 html,body{margin:0;padding:0;background:#000;color:#c9a96b}
 img{display:block;width:100%;height:auto;margin:0;padding:0;border:0;border-radius:0;box-shadow:none}
 .end{text-align:center;padding:36px 16px 48px;background:#000}
+.end a .spinner{display:inline-block;width:14px;height:14px;margin:0 10px -2px 0;border:2px solid rgba(201,169,107,.3);border-top-color:#c9a96b;border-radius:50%;animation:lbspin .9s linear infinite}
+.lbtap{position:fixed;inset:0;z-index:9999;background:#000;display:none;pointer-events:none}
+.lbtap.on{display:block}
+.lbtap .lbtapimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;opacity:1;background:#000}
+.lbpill{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;padding:10px 20px;border:1px solid #c9a96b;border-radius:999px;background:rgba(0,0,0,.82);color:#c9a96b;font-family:Georgia,serif;font-size:14px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.lbpill .spinner{display:inline-block;width:14px;height:14px;margin:0 10px 0 0;border:2px solid rgba(201,169,107,.35);border-top-color:#c9a96b;border-radius:50%;animation:lbspin .9s linear infinite}
 .end a{display:inline-block;padding:14px 28px;border:1px solid #c9a96b;color:#c9a96b;text-decoration:none;font-family:Georgia,serif;letter-spacing:.12em;text-transform:uppercase;font-size:14px}
 .loadnote{font-family:Georgia,serif;margin:0 auto 28px;max-width:340px;line-height:1.5}
 .loadnote .spinner{display:inline-block;width:16px;height:16px;margin:0 8px -3px 0;border:2px solid rgba(201,169,107,.3);border-top-color:#c9a96b;border-radius:50%;animation:lbspin .9s linear infinite}
@@ -85,5 +91,32 @@ img{display:block;width:100%;height:auto;margin:0;padding:0;border:0;border-radi
 <img src="page-050.jpg" width="1080" height="1375" alt="Piranesi Couture Christmas 2026, page 50" loading="lazy" decoding="async">
 <img src="page-051.jpg" width="1080" height="1375" alt="Piranesi Couture Christmas 2026, page 51" loading="lazy" decoding="async">
 <div class="end"><div class="loadnote"><span class="spinner" aria-hidden="true"></span><span class="loadtitle">Loading the complete lookbook...</span><p class="loadsub">The full lookbook is about 75 MB, so it may take a moment to open after you tap.</p></div><a href="https://www.dropbox.com/scl/fi/n99zhvdqzqpp3vduv3dgk/Couture-Christmas-2026-Complete-Lookbook-80MB-2026-11-28.pdf?rlkey=hh4m7hnqf138kn2xq2vxaaxli&raw=1">View the complete lookbook</a></div>
+<div class="lbtap" id="lbtap" role="status" aria-live="polite" aria-hidden="true"><img class="lbtapimg" src="page-014.jpg" alt="" aria-hidden="true" decoding="async"><div class="lbpill"><span class="spinner" aria-hidden="true"></span>Loading...</div></div>
+<script>
+(function(){
+  var btn=document.querySelector('.end a');
+  var ov=document.getElementById('lbtap');
+  if(!btn||!ov)return;
+  var orig=btn.innerHTML;
+  var busy=false;
+  function show(){
+    if(busy)return;
+    busy=true;
+    btn.innerHTML='<span class="spinner" aria-hidden="true"></span>Loading...';
+    ov.className='lbtap on';
+    ov.setAttribute('aria-hidden','false');
+  }
+  function reset(){
+    busy=false;
+    btn.innerHTML=orig;
+    ov.className='lbtap';
+    ov.setAttribute('aria-hidden','true');
+  }
+  btn.addEventListener('click',show);
+  btn.addEventListener('touchstart',show,{passive:true});
+  btn.addEventListener('pointerdown',show);
+  window.addEventListener('pageshow',reset);
+})();
+</script>
 </body>
 </html>
