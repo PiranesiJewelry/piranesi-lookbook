@@ -24,6 +24,12 @@ html,body{margin:0;padding:0;background:#000;color:#c9a96b}
 img{display:block;width:100%;height:auto;margin:0;padding:0;border:0;border-radius:0;box-shadow:none}
 .end{text-align:center;padding:36px 16px 48px;background:#000}
 .end a{display:inline-block;padding:14px 28px;border:1px solid #c9a96b;color:#c9a96b;text-decoration:none;font-family:Georgia,serif;letter-spacing:.12em;text-transform:uppercase;font-size:14px}
+.loadnote{font-family:Georgia,serif;margin:0 auto 28px;max-width:340px;line-height:1.5}
+.loadnote .spinner{display:inline-block;width:16px;height:16px;margin:0 8px -3px 0;border:2px solid rgba(201,169,107,.3);border-top-color:#c9a96b;border-radius:50%;animation:lbspin .9s linear infinite}
+.loadnote .loadtitle{font-size:16px;letter-spacing:.06em}
+.loadnote .loadsub{font-size:13px;margin:8px 0 0;opacity:.85}
+@keyframes lbspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.loadnote .spinner{animation-duration:2.5s}}
 </style>
 </head>
 <body>
@@ -78,6 +84,6 @@ img{display:block;width:100%;height:auto;margin:0;padding:0;border:0;border-radi
 <img src="page-049.jpg" width="1080" height="1375" alt="Piranesi Couture Christmas 2026, page 49" loading="lazy" decoding="async">
 <img src="page-050.jpg" width="1080" height="1375" alt="Piranesi Couture Christmas 2026, page 50" loading="lazy" decoding="async">
 <img src="page-051.jpg" width="1080" height="1375" alt="Piranesi Couture Christmas 2026, page 51" loading="lazy" decoding="async">
-<div class="end"><a href="https://www.dropbox.com/scl/fi/n99zhvdqzqpp3vduv3dgk/Couture-Christmas-2026-Complete-Lookbook-80MB-2026-11-28.pdf?rlkey=hh4m7hnqf138kn2xq2vxaaxli&raw=1">View the complete lookbook</a></div>
+<div class="end"><div class="loadnote"><span class="spinner" aria-hidden="true"></span><span class="loadtitle">Loading the complete lookbook...</span><p class="loadsub">The full lookbook is about 75 MB, so it may take a moment to open after you tap.</p></div><a href="https://www.dropbox.com/scl/fi/n99zhvdqzqpp3vduv3dgk/Couture-Christmas-2026-Complete-Lookbook-80MB-2026-11-28.pdf?rlkey=hh4m7hnqf138kn2xq2vxaaxli&raw=1">View the complete lookbook</a></div>
 </body>
 </html>
