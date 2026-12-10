@@ -5,26 +5,48 @@ on:
 permissions:
   contents: write
   pages: write
+concurrency:
+  group: build-main
+  cancel-in-progress: false
 jobs:
   decode:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Decode images
         run: |
+          git pull --ff-only origin main || true
           base64 -d cover.b64 > cover.jpg
           base64 -d cover-full.b64 > cover-full.jpg
           ls -la
+      - name: Assemble view images from chunks
+        run: |
+          if [ -f _chunks/manifest.txt ] && ls _chunks/view.tar.b64.part* >/dev/null 2>&1; then
+            cat _chunks/view.tar.b64.part* | base64 -d > /tmp/view.tar
+            want=$(tr -d ' \n\r' < _chunks/manifest.txt)
+            got=$(sha256sum /tmp/view.tar | cut -d' ' -f1)
+            echo "want=$want got=$got"
+            if [ "$want" = "$got" ]; then
+              tar -xf /tmp/view.tar
+              ls -la view
+            else
+              echo "Chunks incomplete or mismatched; skipping extract"
+            fi
+          else
+            echo "No chunks manifest; skipping"
+          fi
       - name: Commit images
         run: |
           git config user.name "github-actions"
           git config user.email "actions@users.noreply.github.com"
           git add cover.jpg cover-full.jpg
-          git diff --cached --quiet || (git commit -m "Add decoded cover images" && git push)
+          if [ -d view ]; then git add view/*.jpg 2>/dev/null || true; fi
+          git diff --cached --quiet || (git commit -m "Add decoded images" && git push)
       - name: Try enabling Pages
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -X POST repos/${{ github.repository }}/pages -f "source[branch]=main" -f "source[path]=/" || gh api repos/${{ github.repository }}/pages
-
+          gh api repos/${{ github.repository }}/pages || true
